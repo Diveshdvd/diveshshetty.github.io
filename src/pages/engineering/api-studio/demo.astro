@@ -1,0 +1,208 @@
+---
+import Tool from "../../../components/Tool.astro";
+---
+
+<Tool index={1}>
+  <div slot="actions" class="group">
+    <button id="example">Load example</button>
+    <button id="reset">New request</button>
+  </div>
+  <form id="request">
+    <div class="group pane address">
+      <select id="method" aria-label="HTTP method">
+        {["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"].map(
+          (m) => (
+            <option>{m}</option>
+          ),
+        )}
+      </select>
+      <input
+        class="grow code"
+        required
+        id="endpoint"
+        aria-label="Request URL"
+        spellcheck="false"
+        value="{base}/projects.json"
+        placeholder="https://…"
+      />
+      <button class="primary" id="send">
+        Send ↗
+      </button>
+      <button type="button" hidden id="cancel">
+        Cancel
+      </button>
+    </div>
+    <div class="split">
+      <div class="pane">
+        <div class="editor">
+          <section>
+            <h2>Request</h2>
+            <label class="spaced">
+              Environment · {"{base}"}
+              <input
+                id="base"
+                class="code"
+                type="url"
+                placeholder="https://example.org"
+                spellcheck="false"
+              />
+            </label>
+            <label class="spaced">
+              Headers · one per line
+              <textarea
+                id="headers"
+                rows="4"
+                spellcheck="false"
+              >Accept: application/json</textarea>
+            </label>
+            <label class="spaced">
+              <span id="bodylabel">JSON body</span>
+              <textarea rows="5" id="body" spellcheck="false"></textarea>
+            </label>
+          </section>
+          <section class="output">
+            <div class="row">
+              <h2>Response</h2>
+              <span id="status" class="message" role="status"></span>
+            </div>
+            <div id="views" class="group spaced">
+              {["JSON", "Text", "Headers"].map((x) => (
+                <button type="button" data-view={x}>
+                  {x}
+                </button>
+              ))}
+            </div>
+            <pre
+              tabindex="0"
+              id="result"
+              class="spaced"
+            >Send a request to inspect the response.</pre>
+          </section>
+        </div>
+      </div>
+      <aside class="side pane">
+        <h2>Collections</h2>
+        <label class="spaced">
+          Collection name
+          <input id="folder" maxlength="40" value="Workspace" />
+        </label>
+        <label class="spaced">
+          Request name
+          <input id="title" maxlength="60" value="Project catalogue" />
+        </label>
+        <button type="button" id="save">
+          ＋ Save request
+        </button>
+        <p class="dim">
+          Saves URL and body on this device. Keep secrets out. Header values
+          stay in this tab.
+        </p>
+        <p class="message" role="status" id="feedback"></p>
+        <div id="saved"></div>
+        <div class="row spaced">
+          <h2>History</h2>
+          <button type="button" id="clear">
+            Clear
+          </button>
+        </div>
+        <div id="recent"></div>
+      </aside>
+    </div>
+  </form>
+  <p slot="notes">
+    The example reads this portfolio’s project catalogue. Replace {"{base}"} or
+    enter an absolute HTTP(S) URL. Send requests only to authorised endpoints.
+    Browser rules limit cross-origin requests and which headers are visible.
+    Cookies are omitted. The preview stops at 1 MB or 30 seconds.
+  </p>
+</Tool>
+<script>
+  import "../../../scripts/studio";
+</script>
+<style>
+  .address {
+    border-bottom: 1px solid var(--edge);
+  }
+  #method {
+    color: var(--mint);
+    font: 600 0.95rem var(--mono);
+  }
+  .editor {
+    display: grid;
+    grid-template-columns: 36% minmax(0, 1fr);
+    gap: 1.7rem;
+  }
+  .editor > section {
+    min-width: 0;
+  }
+  .output {
+    background: var(--well, #111113);
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    padding: 1.1rem;
+  }
+  #result {
+    color: var(--output, #dad9d6);
+  }
+  #result :global(span) {
+    color: var(--mint);
+  }
+  #result :global(b) {
+    font-weight: 400;
+    color: var(--code-hot, #ffa586);
+  }
+  #views button,
+  #clear {
+    font-size: 0.78rem;
+    min-height: 36px;
+    padding: 0.35rem 0.68rem;
+  }
+  #save {
+    width: 100%;
+    margin: 0.9rem 0;
+    color: var(--mint);
+  }
+  #saved,
+  #recent {
+    max-height: 16rem;
+    overflow: auto;
+  }
+  aside :global(.item) {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  aside :global(.item button:first-child) {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+  aside :global(.mono) {
+    display: block;
+    margin-top: 0.8rem;
+    color: var(--muted);
+  }
+  #feedback {
+    margin-top: 0.6rem;
+  }
+  @media (max-width: 1100px) {
+    .editor {
+      grid-template-columns: 100%;
+    }
+    .output {
+      min-height: 15rem;
+    }
+  }
+  @media (max-width: 950px) and (min-width: 720px) {
+    .editor {
+      grid-template-columns: 36% minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 650px) {
+    #endpoint {
+      order: 3;
+    }
+  }
+</style>

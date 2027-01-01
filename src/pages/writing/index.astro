@@ -1,0 +1,69 @@
+---
+import Page from '../../layouts/Page.astro';
+import Entries from '../../components/Entries.astro';
+import Icon from '../../components/Icon.astro';
+import { published, highlights } from '../../lib/site';
+const posts = highlights(await published());
+const topics = [...new Set(posts.map(p=>p.data.category))].sort();
+---
+<Page title="Writing — Divesh Shetty" description="Read essays by Divesh Shetty on technology and social change, discipline, public accountability and growing up in Mumbai.">
+ <div class="wrap">
+   <div class="pagehead">
+     <span class="label">Personal journal</span>
+     <h1>Writing<span class="dot">.</span></h1>
+     <p>I write things down so they don’t stay stuck in my head. I keep coming back to technology, discipline, and the streets of Mumbai.</p>
+     <a class="line" href="/rss.xml"><Icon name="rss" size={17}/>Subscribe via RSS</a>
+   </div>
+   <div id="filters" hidden>
+     <label><Icon name="search"/><input type="search" placeholder="Search essays and topics" aria-label="Search essays and topics"/></label>
+     <div class="topics" role="group" aria-label="Filter by category">
+      {['All',...topics].map((topic,i)=><button type="button" aria-pressed={i===0} data-topic={i===0?'':topic}>{topic}</button>)}
+     </div>
+   </div>
+   <div class="status">
+     <span id="matches" role="status" aria-live="polite"></span>
+     <button class="line" hidden id="reset">Clear filters</button>
+   </div>
+   <Entries posts={posts} archive/>
+ </div>
+</Page>
+<script>
+  const filters=document.querySelector<HTMLElement>('#filters')!;
+  const input=filters.querySelector('input')!;
+  const topics=filters.querySelectorAll<HTMLButtonElement>('button');
+  const count=document.querySelector('#matches')!;
+  const reset=document.querySelector<HTMLButtonElement>('#reset')!;
+  const entries=Array.from(document.querySelectorAll<HTMLElement>('[data-category]'), row => ({
+    row, text: [row.textContent,row.dataset.tags].join(' ').toLowerCase()
+  }));
+  let category='';
+  function update() {
+    const q=input.value.toLowerCase().trim();
+    let n=0;
+    entries.forEach(({row,text})=>{
+      row.hidden=Boolean(category && category!==row.dataset.category) || !q.split(/\s+/).every(word=>text.includes(word));
+      if(!row.hidden)n++;
+    });
+    topics.forEach(button=>button.setAttribute('aria-pressed',String(category===button.dataset.topic)));
+    count.textContent=n ? `${n} essay${n===1?'':'s'}` : 'No essays match. Try another topic.';
+    reset.hidden=!q&&!category;
+  }
+  topics.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.topic!;update()}));
+  input.addEventListener('input',update);
+  reset.addEventListener('click',()=>{input.value='';category='';update();input.focus()});
+  filters.hidden=false;
+  update();
+</script>
+<style>
+  .pagehead{padding-bottom:2.5rem}
+  .pagehead a{gap:.6rem;margin-top:1rem}
+  #filters,.topics,label,.status{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  #filters,.status{justify-content:space-between;gap:1.5rem}
+  label{border-bottom:1px solid var(--ink);flex:1;min-width:min(100%,18rem);max-width:28rem}
+  input{border:none;background:transparent;min-width:0;flex:1;height:48px}
+  input::placeholder{color:var(--muted)}
+  .topics button{border:1px solid var(--rule);padding:.5rem 1rem;min-height:44px;border-radius:2rem;font-size:.9rem}
+  .topics button:hover{border-color:var(--ink)}
+  [aria-pressed=true]{background:var(--accent);color:var(--on-orange)}
+  .status{margin:1rem 0;color:var(--muted);min-height:44px;font-size:.94rem}
+</style>

@@ -1,0 +1,106 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import Copy from '../../components/Copy.astro';
+import Meta from '../../components/Meta.astro';
+import { published, pathFor, type Post } from '../../lib/site';
+
+export async function getStaticPaths(){
+  const posts=await published();
+  return posts.map((post,index)=>({params:{slug:post.data.slug}, props:{post,index,posts}}));
+}
+interface Props {post: Post; index: number; posts: Post[]}
+const {post,index,posts}=Astro.props;
+const {title,description,image,alt,tags}=post.data;
+const { Content,headings } = await render(post);
+const toc=headings.filter(h=>h.depth===2);
+const link=new URL(pathFor(post),Astro.site).href;
+const share=encodeURIComponent(link);
+const score=(p: Post)=>Number(p.data.category===post.data.category)*3 + p.data.tags.filter(t=>tags.includes(t)).length;
+const adjacent=[posts[index-1],posts[index+1]];
+const related=posts.filter(p=>p.id!==post.id && !adjacent.includes(p)).sort((a,b)=>score(b)-score(a)).slice(0,2);
+---
+<Page title={title+' — Divesh Shetty'} description={description} post={post}>
+  <div class="wrap reader">
+    <article>
+      <header>
+        <a class="line" href="/writing/">All writing</a>
+        <h1>{title}</h1>
+        <p class="byline">By <a href="/about/">Divesh Shetty</a></p>
+        <Meta post={post} full/>
+      </header>
+      {image && <Image style={`view-transition-name:cover-${post.data.slug}`} src={image} widths={[400,640,800,1000,1400].filter(w=>w<=image.width)} sizes="(max-width: 1100px) 90vw, 980px" alt={alt!} format="webp" quality={85} priority/>}
+      <div class="reading">
+        {toc.length>=3 && <aside aria-label="Table of contents">
+          <strong>In this essay</strong>
+          {toc.map(h=><a href={'#'+h.slug}>{h.text}</a>)}
+        </aside>}
+        <div class="prose"><Content/></div>
+        <div class="share">
+          <strong>Share</strong>
+          <a class="line" href={'https://www.linkedin.com/sharing/share-offsite/?url='+share}>LinkedIn</a>
+          <a class="line" href={`https://twitter.com/intent/tweet?url=${share}&text=${encodeURIComponent(title)}`}>X</a>
+          <Copy text={link} label="Copy link"/>
+        </div>
+      </div>
+    </article>
+    <div class="paging" aria-label="More essays">
+      {adjacent.map((p,i)=>p && <a href={pathFor(p)} rel={i?'next':'prev'}>
+        <span class="mono">{i?'Next':'Previous'}</span>{p.data.title}
+      </a>)}
+    </div>
+    {related.length>0 && <section class="related">
+      <h2>Related writing</h2>
+      {related.map(p=><a class="line" href={pathFor(p)}>{p.data.title}</a>)}
+    </section>}
+  </div>
+</Page>
+<script>
+  const bar=document.querySelector<HTMLElement>('.progress')!;
+  const end=document.querySelector('.prose')!;
+  let scheduled=false;
+  function paint(){
+    const bottom=end.getBoundingClientRect().bottom+window.scrollY;
+    const total=Math.max(1,bottom-window.innerHeight);
+    bar.style.transform=`scaleX(${Math.min(1,Math.max(0,window.scrollY/total))})`;
+    scheduled=false;
+  }
+  function schedule(){
+    if(!scheduled){scheduled=true;requestAnimationFrame(paint)}
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  window.addEventListener('load',schedule);
+  paint();
+</script>
+<style>
+  .reader{max-width:62rem;padding:2.4rem 0 4rem}
+  h1{font-size:clamp(2.4rem,5.65vw,5.4rem);line-height:1.04;letter-spacing:-.06em;overflow-wrap:anywhere;margin:2.5rem 0 1.4rem}
+  .byline{margin-bottom:.75rem}
+  .byline a{font-weight:600}
+  .byline a:hover{text-decoration:underline}
+  article>img{margin-inline:auto;width:100%}
+  header{margin-bottom:2.5rem}
+  .reading{margin:clamp(2rem,5vw,4.5rem) auto;max-width:43rem}
+  aside{display:grid;gap:.4rem;padding:1rem 1.4rem;margin-bottom:2rem;border-left:3px solid var(--accent)}
+  aside a{width:fit-content;text-decoration:underline;text-underline-offset:4px}
+  .prose{font:clamp(1.19rem,1.6vw,1.42rem)/1.74 Georgia,'Times New Roman',serif;color:var(--prose);letter-spacing:0;overflow-wrap:anywhere}
+  .prose :global(p){margin-bottom:1.25em}
+  .prose :global(a){color:var(--hot);text-decoration:underline;text-underline-offset:.18em}
+  .prose :global(:is(h2,h3,h4)){font-family:Inter,Arial,sans-serif;font-size:1.52em;letter-spacing:-.045em;margin:1.8em 0 .8em}
+  .prose :global(h3){font-size:1.25em}
+  .prose :global(pre){overflow:auto;padding:1rem;font-size:.8em}
+  .prose :global(blockquote){border-left:3px solid var(--accent);margin:2rem 0;padding-left:1.3rem;font-style:italic}
+  .prose :global(img){margin:2rem auto}
+  .share,.paging{border-top:1px solid var(--rule);display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding-top:1.3rem}
+  .paging{align-items:start;justify-content:space-between}
+  .paging a{width:min(43%,24rem);font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.25;letter-spacing:-.035em;font-weight:550;overflow-wrap:anywhere}
+  .paging a[rel=next]{margin-left:auto;text-align:right}
+  .paging span{display:block;color:var(--hot);margin-bottom:.5rem}
+  .paging a:hover{color:var(--hot)}
+  .related{margin-top:3rem;display:grid;justify-items:start}
+  .related h2{font-size:1.65rem;margin-bottom:.6rem;letter-spacing:-.04em}
+  .related a{white-space:normal;padding:.5rem 0}
+  @media(max-width:520px){.share{gap:1rem}.paging a{width:100%;text-align:left!important}h1{margin-top:1.5rem}}
+</style>

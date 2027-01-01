@@ -1,0 +1,215 @@
+---
+import {projects,projectLink} from '../lib/projects';
+import { getImage } from 'astro:assets';
+import font from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import portrait from '../assets/portrait.jpg';
+import { name, profiles, email, type Post } from '../lib/site';
+import Icon from '../components/Icon.astro';
+import Social from '../components/Social.astro';
+import '../styles/base.css';
+interface Props { title: string; description: string; post?: Post; error?: boolean }
+const { title, description, post, error = false } = Astro.props;
+const path = Astro.url.pathname;
+const url = (p: string) => new URL(p, Astro.site).href;
+const canonical = url(path);
+const details = post?.data;
+const person = url('/#divesh');
+const web = url('/#website');
+const photo = await getImage({src:portrait,width:640,format:'jpg'});
+const cover = details?.image ? await getImage({src:details.image, width: Math.min(1200,details.image.width),format:'jpg'}) : undefined;
+const preview = url(cover?.src ?? '/social.png');
+const links = [['Home','/'],['About','/about/'],['Engineering','/engineering/'],['Skills','/skills/'],['Experience','/experience/'],['Writing','/writing/']];
+const project=projects.find(p=>path.startsWith(projectLink(p.slug)));
+const pilot = project?.slug === "paperpilot" && path.endsWith("/demo/");
+const demo=path.endsWith('/demo/');
+const crumbs = [{ name:'Home', item:url('/') }];
+if(post) crumbs.push({name:'Writing',item:url('/writing/')});
+if(project) crumbs.push({name:'Engineering',item:url('/engineering/')});
+if(project && demo) crumbs.push({name:project.name,item:url(projectLink(project.slug))});
+if(path!=='/') crumbs.push({name:details?.title ?? (demo?'Demo':project?.name) ?? links.find(l=>l[1]===path)?.[0] ?? 'Contact',item:canonical});
+const imageAlt=details?.alt ?? 'Divesh Shetty — Software Developer';
+const schema = {
+  '@context':'https://schema.org',
+  '@graph':[
+    { '@type':'Person', '@id':person, name, url:url('/'), image:url(photo.src), description:'Software developer in Mumbai, India working with Java, Python, SQL and web applications.', jobTitle:'Software Developer', email, homeLocation:{'@type':'City',name:'Mumbai, India'},
+      sameAs:profiles.map(p => p.url), knowsAbout:['Software engineering','Java','Python','SQL','Web development','Artificial intelligence','Workflow automation'] },
+    { '@type':'WebSite', '@id':web, name, alternateName:'Divesh Shetty Portfolio', url:url('/'), author:{'@id':person}, inLanguage:'en-IN' },
+    { '@type':post?'BlogPosting':path==='/about/'?'ProfilePage':path==='/contact/'?'ContactPage':(path==='/writing/'||path==='/engineering/')?'CollectionPage':'WebPage',
+      '@id':canonical+'#page', url:canonical, name:title, description, isPartOf:{'@id':web}, image:preview, inLanguage:'en-IN',
+      breadcrumb:!post && crumbs.length>1?{'@id':canonical+'#breadcrumbs'}:undefined,
+      mainEntity:path==='/about/' || path==='/' ? {'@id':person}:undefined,
+      ...(details && { headline:details.title, author:{'@id':person}, datePublished:details.date,
+        dateModified:details.updated, mainEntityOfPage:canonical, articleSection:details.category, keywords:details.tags.join(', ') }) },
+    ...(crumbs.length>1 ? [{'@type':'BreadcrumbList','@id':canonical+'#breadcrumbs',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))}] : [])
+  ]
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8"/>
+    {pilot && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"/>}
+    <meta name="theme-color" content="#101011"/>
+    <script is:inline>
+      document.documentElement.classList.add('enhanced');
+    </script>
+    {!pilot && <script is:inline>
+      (() => {
+        const key = 'ds-theme';
+        const root = document.documentElement;
+        const read = () => { try { return localStorage.getItem(key); } catch { return root.dataset.theme; } };
+        function apply(value) {
+          const light = value === 'light';
+          root.dataset.theme = light ? 'light' : 'dark';
+          document.querySelector('meta[name="theme-color"]').content = light ? '#faf8f5' : '#101011';
+          const button = document.getElementById('theme-switch');
+          if (button) {
+            const hint = light ? 'Switch to dark mode' : 'Switch to light mode';
+            button.title = hint;
+            button.setAttribute('aria-label', hint);
+          }
+        }
+        apply(read());
+        document.addEventListener('DOMContentLoaded', () => {
+          const button = document.getElementById('theme-switch');
+          apply(root.dataset.theme);
+          button.hidden = false;
+          button.addEventListener('click', () => {
+            apply(root.dataset.theme === 'light' ? 'dark' : 'light');
+            try { localStorage.setItem(key, root.dataset.theme); } catch {}
+          });
+        });
+        window.addEventListener('storage', e => { if (!e.key || e.key === key) apply(read()); });
+        window.addEventListener('pageshow', e => { if (e.persisted) apply(read()); });
+      })();
+    </script>}
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <meta name="author" content={name}/>
+    {error ? <meta name="robots" content="noindex"/> : <link rel="canonical" href={canonical}/>}
+    {!error && <meta name="robots" content="index,follow,max-image-preview:large"/>}
+    <link rel="icon" href={pilot ? "./plane.svg" : "/icon.svg"} type="image/svg+xml"/>
+    <link rel="icon" sizes="48x48" href="/icon-48.png" type="image/png"/>
+    <link rel="apple-touch-icon" href="/icon-180.png"/>
+    <link rel="manifest" href={pilot ? "./app.webmanifest" : "/site.webmanifest"}/>
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous"/>
+    <link rel="alternate" type="application/rss+xml" title="Writing by Divesh Shetty" href="/rss.xml"/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:type" content={post?'article':'website'}/>
+    <meta property="og:site_name" content={name}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:image" content={preview}/>
+    <meta property="og:image:alt" content={imageAlt}/>
+    <meta property="og:locale" content="en_IN"/>
+    <meta property="og:image:width" content={String(cover?.attributes.width??1200)}/>
+    <meta property="og:image:height" content={String(cover?.attributes.height??630)}/>
+    <meta property="og:image:type" content={cover?'image/jpeg':'image/png'}/>
+    {details && <meta property="article:author" content={url('/about/')}/>}
+    {details && <meta property="article:section" content={details.category}/>}
+    {details?.date && <meta property="article:published_time" content={details.date}/>}
+    {details?.updated && <meta property="article:modified_time" content={details.updated}/>}
+    <meta name="twitter:image:alt" content={imageAlt}/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:creator" content="@Diveshdvd"/>
+    <meta name="twitter:title" content={title}/>
+    <meta name="twitter:description" content={description}/>
+    <meta name="twitter:image" content={preview}/>
+    {import.meta.env.PUBLIC_GOOGLE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_VERIFICATION}/>}
+    {import.meta.env.PUBLIC_BING_VERIFICATION && <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_VERIFICATION}/>}
+    {!error && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/>}
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    {!pilot && <header class="masthead">
+      <div class="wrap bar">
+        <a href="/" class="brand" aria-label="Divesh Shetty home"><img src="/mark.svg" alt="" width="68" height="35"/></a>
+        <nav id="nav" aria-label="Main">
+          {links.map(([label,href])=><a href={href} aria-current={(href==='/'?path==='/':path.startsWith(href))?'page':undefined}>{label}</a>)}
+        </nav>
+        <a href="/contact/" class="button outline contact" aria-current={path==='/contact/'?'page':undefined}><Icon name="mail" size={17}/>Contact</a>
+        <button hidden id="theme-switch" type="button" aria-label="Switch to light mode">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
+            <g class="day"><circle cx="12" cy="12" r="4.1"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.58 4.58l1.77 1.77m11.3 11.3 1.77 1.77M4.58 19.42l1.77-1.77m11.3-11.3 1.77-1.77"/></g>
+            <path class="night" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        <button type="button" class="toggle" hidden aria-controls="nav" aria-expanded="false">Menu</button>
+      </div>
+      {post && <div class="progress" aria-hidden="true"></div>}
+    </header>}
+    <main id="main" tabindex="-1"><slot/></main>
+    {!pilot && <footer class="wrap">
+      {path !== '/contact/' && <div id="contact" class="invite">
+        <div><span class="label">Contact</span><h2>Let’s talk<span>.</span></h2></div>
+        <div class="reach"><a class="line" href={'mailto:'+email}>{email}</a>
+          <a class="line" href={profiles[0].url}>Connect on LinkedIn</a></div>
+      </div>}
+      <div class="footline">
+        <span>© {new Date().getUTCFullYear()} Divesh Shetty</span>
+        <Social/>
+        <a class="line" href="/rss.xml">RSS</a><a class="line" href="#top">Back to top</a>
+      </div>
+    </footer>}
+    <script>
+      if(document.querySelector(".masthead")) {
+      const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+      const bar = document.querySelector<HTMLElement>('.bar')!;
+      const nav = document.querySelector<HTMLElement>('#nav')!;
+      const phone = matchMedia('(max-width: 940px)');
+      function menu(open = false) {
+        toggle.hidden = !phone.matches;
+        nav.hidden = phone.matches && !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Close' : 'Menu';
+      }
+      menu();
+      phone.addEventListener('change', () => menu());
+      toggle.addEventListener('click', () => {
+        const opening = nav.hidden;
+        menu(opening);
+        if(opening) nav.querySelector('a')?.focus({preventScroll:true});
+      });
+      nav.addEventListener('click', () => menu());
+      nav.addEventListener('keydown', e => {
+        if (e.key === 'Tab' && phone.matches && (
+          (e.shiftKey && document.activeElement === nav.firstElementChild) ||
+          (!e.shiftKey && document.activeElement === anchors.at(-1))
+        )) {
+          e.preventDefault();
+          menu();
+          toggle.focus();
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && phone.matches && !nav.hidden) { menu(); toggle.focus(); }
+      });
+      for (const event of ['click','focusin']) document.addEventListener(event, e => {
+        if (!bar.contains(e.target as Node) && !nav.hidden && phone.matches) menu();
+      });
+
+      const anchors = Array.from(nav.querySelectorAll('a'));
+      const indicator=document.createElement('b');
+      indicator.setAttribute('aria-hidden','true');
+      nav.append(indicator);
+      const move=(link=nav.querySelector<HTMLAnchorElement>('[aria-current]'))=>{
+        indicator.style.opacity=link?'1':'0';
+        if(!link)return;
+        indicator.style.width=link.offsetWidth+'px';
+        indicator.style.transform='translateX('+link.offsetLeft+'px)';
+      };
+      for(const a of anchors) {
+        a.addEventListener('pointerenter',()=>move(a));
+        a.addEventListener('focus',()=>move(a));
+      }
+      nav.addEventListener('pointerleave',()=>move());
+      nav.addEventListener('focusout',()=>move());
+      new MutationObserver(()=>move()).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+      window.addEventListener('resize',()=>move());
+      document.fonts.ready.then(()=>move());
+      move();
+      }
+    </script>
+  </body>
+</html>

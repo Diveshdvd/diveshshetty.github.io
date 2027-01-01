@@ -1,0 +1,343 @@
+---
+import Page from "../../../layouts/Page.astro";
+import I from "../../../components/ScopeIcon.astro";
+import {
+  Globe,
+  Users,
+  ChartNoAxesCombined,
+  Activity,
+  HeartPulse,
+  Trees,
+  Zap,
+  Map,
+  Bookmark,
+  Share2,
+  Search,
+  Plus,
+  Minus,
+  LocateFixed,
+  Play,
+  Pause,
+  ArrowLeft,
+  CloudSun,
+  Wind,
+  ArrowUpRight,
+  RefreshCw,
+  Download,
+  X,
+  ListOrdered,
+  Info,
+  ArrowLeftRight,
+  MapPin,
+  MousePointer2,
+} from "lucide";
+import { metrics } from "../../../scripts/worldscope/model";
+import "../../../styles/worldscope.css";
+const symbols = [Users, ChartNoAxesCombined, HeartPulse, Trees, Zap, Activity];
+---
+
+<Page
+  title="WorldScope — Interactive world atlas | Divesh Shetty"
+  description="Explore an interactive globe, compare countries over time and see local weather, air quality and recent earthquakes in WorldScope by Divesh Shetty."
+>
+  <div id="scope">
+    <div class="ws-top">
+      <div class="ws-brand">
+        <svg
+          aria-hidden="true"
+          width="46"
+          height="46"
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <g transform="rotate(32 24 24)">
+            <circle cx="24" cy="24" r="18" />
+            <ellipse cx="24" cy="24" rx="9" ry="18" />
+            <path d="M6 24h36M9 14Q24 19 39 14M9 34Q24 29 39 34" />
+          </g>
+          <circle
+            cx="39"
+            cy="14"
+            r="4.6"
+            fill="currentColor"
+            stroke="var(--paper)"
+          />
+        </svg>
+        <div>
+          <h1>WorldScope</h1>
+          <p>Explore the world. Understand what is happening.</p>
+        </div>
+      </div>
+      <div class="ws-search">
+        <I icon={Search} size={19} />
+        <input
+          id="ws-search"
+          type="search"
+          aria-label="Search countries or capitals"
+          autocomplete="off"
+          placeholder="Search countries or capitals"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="ws-options"
+        />
+        <kbd>/</kbd>
+        <div
+          id="ws-options"
+          role="listbox"
+          aria-label="Countries and economies"
+          hidden
+        ></div>
+      </div>
+      <div class="ws-actions">
+        <button id="ws-saved" class="ws-btn" aria-label="Saved places">
+          <I icon={Bookmark} />
+          <span>Saved</span>
+        </button>
+        <button id="ws-share" class="ws-btn" aria-label="Share this view">
+          <I icon={Share2} />
+          <span>Share</span>
+        </button>
+      </div>
+    </div>
+    <noscript>
+      Enable JavaScript to use the globe and data feeds.{" "}
+      <a href="../">Read the WorldScope case study</a>.
+    </noscript>
+    <div id="ws-loading" role="status">
+      Loading the atlas…
+    </div>
+    <div id="ws-app" hidden>
+      <div class="ws-layers" role="group" aria-label="Map layer">
+        {[...metrics.map((m) => m.name), "Earthquakes"].map((label, i) => (
+          <button data-layer={i}>
+            <I icon={symbols[i]} />
+            {label}
+          </button>
+        ))}
+      </div>
+      <div class="ws-main">
+        <section class="ws-planet ws-card" aria-label="Interactive world map">
+          <div class="ws-stage">
+            <canvas
+              id="ws-map"
+              tabindex="0"
+              role="img"
+              aria-label="Interactive globe. Drag or use arrow keys to rotate. Use plus and minus to zoom. Use search or rankings to select a place."
+            ></canvas>
+            <div class="ws-views">
+              <button id="ws-globe">
+                <I icon={Globe} size={16} />
+                Globe
+              </button>
+              <button id="ws-flat">
+                <I icon={Map} size={16} />
+                Map
+              </button>
+            </div>
+            <div id="ws-coordinates" class="ws-tiny"></div>
+            <div class="ws-zoom">
+              <button id="ws-in" aria-label="Zoom in" title="Zoom in">
+                <I icon={Plus} />
+              </button>
+              <button id="ws-out" aria-label="Zoom out" title="Zoom out">
+                <I icon={Minus} />
+              </button>
+              <button
+                id="ws-reset"
+                aria-label="Recenter map"
+                title="Recenter map"
+              >
+                <I icon={LocateFixed} />
+              </button>
+            </div>
+            <div id="ws-tip" hidden></div>
+            <div id="ws-legend"></div>
+            <span class="ws-hint">
+              <I icon={MousePointer2} size={14} />
+              <span id="ws-hint">Drag to rotate</span>
+            </span>
+          </div>
+          <div class="ws-timeline" id="ws-timeline">
+            <button id="ws-play" aria-label="Play timeline">
+              <I icon={Play} size={15} />
+              <I icon={Pause} size={15} />
+            </button>
+            <div>
+              <input
+                type="range"
+                id="ws-year"
+                aria-label="Data year"
+                step="1"
+              />
+              <div id="ws-years"></div>
+            </div>
+            <output id="ws-date" for="ws-year"></output>
+          </div>
+          <div id="ws-quake-bar" hidden>
+            <span id="ws-feed"></span>
+            <button class="ws-btn" id="ws-refresh">
+              <I icon={RefreshCw} />
+              Refresh
+            </button>
+          </div>
+        </section>
+        <section
+          class="ws-card ws-profile"
+          id="ws-profile"
+          aria-label="Country profile"
+        >
+          <div class="ws-place">
+            <div>
+              <div class="ws-tiny" id="ws-region"></div>
+              <h2 id="ws-place" aria-live="polite"></h2>
+              <div id="ws-city"></div>
+            </div>
+            <button class="ws-btn" id="ws-save" aria-label="Save place">
+              <I icon={Bookmark} size={19} />
+            </button>
+          </div>
+          <div class="ws-stat">
+            <div class="ws-row">
+              <span id="ws-metric"></span>
+              <button id="ws-rank" title="View all rankings"></button>
+            </div>
+            <strong id="ws-number"></strong>
+            <div id="ws-change"></div>
+          </div>
+          <div class="ws-chart" id="ws-chart"></div>
+          <div class="ws-compare">
+            <I icon={ArrowLeftRight} />
+            <select
+              id="ws-compare"
+              aria-label="Compare with another country"
+            ></select>
+          </div>
+          <div class="ws-other" id="ws-other"></div>
+          <button id="ws-table">
+            <I icon={ListOrdered} />
+            View all rankings
+            <I icon={ArrowUpRight} />
+          </button>
+        </section>
+        <section id="ws-seismic" class="ws-card" hidden>
+          <div class="ws-row">
+            <h2>Earthquakes</h2>
+            <select id="ws-strength" aria-label="Minimum magnitude">
+              <option value="4.5">M 4.5+</option>
+              <option value="5">M 5.0+</option>
+              <option value="6">M 6.0+</option>
+            </select>
+          </div>
+          <div id="ws-summary" aria-live="polite"></div>
+          <div id="ws-detail"></div>
+          <div class="ws-events" id="ws-events"></div>
+        </section>
+      </div>
+      <div class="ws-source">
+        <span id="ws-note"></span>
+        <a id="ws-source" target="_blank" rel="noreferrer">
+          World Bank <I icon={ArrowUpRight} size={14} />
+        </a>
+      </div>
+      <section id="ws-local">
+        <div class="ws-row ws-localtitle">
+          <div>
+            <span class="ws-tiny">Local conditions</span>
+            <h2 id="ws-localplace"></h2>
+          </div>
+          <div class="ws-actions">
+            <button id="ws-findcity" class="ws-btn">
+              <I icon={MapPin} />
+              Change city
+            </button>
+            <button
+              id="ws-retry"
+              aria-label="Refresh local conditions"
+              class="ws-btn"
+            >
+              <I icon={RefreshCw} />
+            </button>
+          </div>
+        </div>
+        <div class="ws-conditions">
+          <div class="ws-card">
+            <h3>
+              <I icon={CloudSun} size={20} />
+              Weather outlook
+            </h3>
+            <div id="ws-weather" aria-live="polite"></div>
+          </div>
+          <div class="ws-card">
+            <h3>
+              <I icon={Wind} size={20} />
+              Air quality
+            </h3>
+            <div id="ws-air" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <details class="ws-info">
+      <summary>
+        <I icon={Info} />
+        Data sources and methods
+      </summary>
+      <p>
+        World Bank annual indicators cover countries and economies. Years with
+        missing values stay blank. Rankings include only places reporting that
+        year. Colours use fixed thresholds across years. Select a country,
+        change the year or play the timeline. Use the search for small islands.
+        Drag to move the map or focus it and use the arrow keys, + and −.
+      </p>
+      <p id="ws-updated"></p>
+      <p>
+        Boundaries from{" "}
+        <a href="https://www.naturalearthdata.com/">Natural Earth</a> via World
+        Atlas are simplified and do not imply a political position. A marker
+        shows a reference city or representative point.{" "}
+        <a href="/worldscope/licenses.txt">Map and flag licences</a>.
+      </p>
+      <p>
+        <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">
+          USGS
+        </a>{" "}
+        provides a rolling seven-day feed of earthquakes of magnitude 4.5 and
+        above. Marker size indicates magnitude. The list uses UTC. Events can be
+        revised. This is an exploration tool, not an alert service.
+      </p>
+      <p>
+        Weather and air quality are model estimates for the selected location in
+        local time. City searches use GeoNames via{" "}
+        <a href="https://open-meteo.com/">Open-Meteo</a>. Air quality comes from{" "}
+        <a href="https://atmosphere.copernicus.eu/">CAMS</a> via{" "}
+        <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a>.{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        PM2.5 and PM10 measure fine particles in micrograms per cubic metre.
+      </p>
+    </details>
+    <a class="line" href="../">
+      <I icon={ArrowLeft} />
+      WorldScope case study
+    </a>
+    <dialog id="ws-dialog" aria-labelledby="ws-dialog-title">
+      <div class="ws-row">
+        <h2 id="ws-dialog-title"></h2>
+        <button id="ws-close" class="ws-btn" aria-label="Close">
+          <I icon={X} />
+        </button>
+      </div>
+      <div id="ws-content"></div>
+      <button class="ws-btn" id="ws-export">
+        <I icon={Download} />
+        Download CSV
+      </button>
+    </dialog>
+    <div id="ws-toast" role="status" hidden></div>
+  </div>
+  <script>
+    import "../../../scripts/worldscope/index";
+  </script>
+</Page>

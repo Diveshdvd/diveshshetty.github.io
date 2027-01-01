@@ -1,0 +1,203 @@
+---
+import { Image } from "astro:assets";
+import Page from "../../layouts/Page.astro";
+import { projects, projectLink } from "../../lib/projects";
+import scope from "../../assets/worldscope.png";
+import studio from "../../assets/api-studio.png";
+import pilot from "../../assets/paperpilot.png";
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { project: project.slug },
+    props: { index },
+  }));
+}
+const { index } = Astro.props;
+const p = projects[index],
+  other = projects[(index + 1) % projects.length],
+  demo = projectLink(p.slug) + "demo/";
+---
+
+<Page
+  title={p.name + " — " + p.tag + " case study | Divesh Shetty"}
+  description={p.description}
+>
+  <article class="wrap">
+    <header class="pagehead">
+      <a class="label" href="/engineering/">
+        Engineering / Independent project 0{index + 1}
+      </a>
+      <h1>
+        {p.name}
+        <span class="dot">.</span>
+      </h1>
+      <p>{p.description}</p>
+      <div class="actions">
+        <a class="button" href={demo}>
+          {p.slug==="paperpilot" ? "Launch PaperPilot" : "Open " + p.name} ↗
+        </a>
+        <span>{p.stack}</span>
+      </div>
+    </header>
+    <figure>
+      <a href={demo}>
+        <Image
+          src={p.slug==="paperpilot" ? pilot : p.slug==="api-studio" ? studio : scope}
+          format="webp"
+          widths={[520, 820, 1280]}
+          quality={94}
+          sizes="80vw"
+          alt={p.alt}
+          priority
+        />
+      </a>
+      <figcaption>
+        {p.slug==="paperpilot" ? "PaperPilot · Local document tools" : index
+          ? "Local demo · Real GET response from the project catalogue"
+          : "WorldScope · Explore the world. Understand what is happening."}
+      </figcaption>
+    </figure>
+    <section class="section">
+      <span class="label">The problem</span>
+      <h2>{p.problem}</h2>
+    </section>
+    <section class="flow">
+      <h2>
+        How it works<span class="dot">.</span>
+      </h2>
+      <ol>
+        {p.path.map((item, i) => (
+          <li>
+            <span class="mono">0{i + 1}</span>
+            {item}
+          </li>
+        ))}
+      </ol>
+      {[...p.decisions, ["Limits and next steps", p.limit]].map(
+        ([heading, copy]) => (
+          <div class="decision">
+            <h3>{heading}</h3>
+            <p>{copy}</p>
+          </div>
+        ),
+      )}
+    </section>
+    <div class="actions more">
+      <a class="button" href={demo}>
+        Try {p.name} ↗
+      </a>
+      <a class="line" href={projectLink(other.slug)}>
+        Next project · {other.name}
+      </a>
+    </div>
+  </article>
+</Page>
+<style>
+  .pagehead {
+    padding-bottom: 3.4rem;
+  }
+  .actions > span,
+  figcaption {
+    font: 0.88rem/1.6 var(--mono);
+    color: var(--copy);
+  }
+  figure {
+    padding: 5% 7% 2%;
+    background: repeating-radial-gradient(
+      circle at top right,
+      #201d1c 0 16px,
+      #342821 16px 17px
+    );
+  }
+  :global([data-theme=light]) figure {
+    background: repeating-radial-gradient(circle at top right,#f1eae2 0 16px,#e2d5c9 16px 17px);
+  }
+  figure img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 1.5rem 3rem #0006;
+  }
+  figcaption {
+    margin: 1.5rem 0 0.5rem;
+  }
+  .section h2 {
+    font-size: clamp(1.8rem, 3.2vw, 3.4rem);
+    font-weight: 480;
+    letter-spacing: -0.045em;
+    line-height: 1.23;
+    max-width: 37ch;
+    text-wrap: pretty;
+  }
+  ol {
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 3.5rem 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    gap: 0.5rem;
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    border-top: 2px solid var(--accent);
+    padding: 1.4rem 0;
+    position: relative;
+  }
+  li:before {
+    content: "";
+    position: absolute;
+    top: -0.44rem;
+    left: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .mono {
+    color: var(--hot);
+  }
+  .decision {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 35% 56%;
+    justify-content: space-between;
+  }
+  .decision p {
+    font-size: clamp(1.06rem, 1.4vw, 1.31rem);
+    line-height: 1.65;
+    color: var(--copy);
+  }
+  .more {
+    justify-content: space-between;
+    margin-bottom: 6rem;
+  }
+  @media (max-width: 690px) {
+    .pagehead { animation: none; }
+    figure img { box-shadow: none; }
+    .flow { content-visibility:auto; contain-intrinsic-size:auto 72rem; }
+    ol,
+    .decision {
+      grid-template-columns: 100%;
+      gap: 1rem;
+    }
+    ol {
+      gap: 0;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-top: 0;
+      border-left: 1px solid var(--accent);
+      padding: 0.6rem 1.5rem;
+    }
+    li:before {
+      top: 42%;
+      left: -0.45rem;
+    }
+    figure {
+      padding: 0;
+      background: none;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+const paths = {
+  code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
+  mail: 'M2 5h20v14H2z M2 5l10 8 10-8',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+  book: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14',
+  layers: 'M12 2 1 8l11 6 11-6zM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5',
+  search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+  copy: 'M8 8h12v13H8zM4 16V3h12',
+  rss: 'M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M7 18.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+  instagram: 'M8 2.5h8q5.5 0 5.5 5.5v8q0 5.5-5.5 5.5H8q-5.5 0-5.5-5.5V8Q2.5 2.5 8 2.5M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M17.6 6.4h.2',
+  linkedin: 'M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1M5 9v10h3V9zM8.2 6a1.7 1.7 0 1 0-3.4 0 1.7 1.7 0 1 0 3.4 0M10 9v10h3v-5.4c0-2.7 3.4-2.9 3.4 0V19h3v-6c0-5-4.3-5.3-6.4-3V9z',
+  x: 'M2 2h6.2l5.1 6.9L19.2 2h2.4L14.5 10.4 23 22h-6.3l-5.6-7.6L4.6 22H2.2l7.8-9.2zM5.6 3.9 17.7 20h1.7L7.3 3.9z'
+};
+interface Props { name: keyof typeof paths; size?: number }
+const { name, size = 20 } = Astro.props;
+const solid = name === 'linkedin' || name === 'x';
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill-rule="evenodd" fill={solid?'currentColor':'none'} stroke={solid?'none':'currentColor'} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={paths[name]}/></svg>

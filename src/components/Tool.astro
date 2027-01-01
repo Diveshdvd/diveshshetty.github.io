@@ -1,0 +1,51 @@
+---
+import Page from "../layouts/Page.astro";
+import { projects, projectLink } from "../lib/projects";
+import "../styles/tool.css";
+interface Props {
+  index: 1;
+}
+const { index } = Astro.props;
+const p = projects[index];
+---
+
+<Page
+  title={p.name + " — Browser API Client | Divesh Shetty"}
+  description="Test HTTP requests with custom headers, environment URLs and JSON bodies. Inspect real responses in API Studio, a browser tool by Divesh Shetty."
+>
+  <div class="tool">
+    <div class="tool-top">
+      <a class="line" href={projectLink(p.slug)}>
+        ← {p.name} case study
+      </a>
+      <span class="mono">Independent project / 0{index + 1}</span>
+    </div>
+    <noscript>
+      Enable JavaScript to run this tool. The case study describes its features
+      and limitations.
+    </noscript>
+    <div id="workspace">
+      <header class="appbar">
+        <h1>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 40 40"
+            width="40"
+            height="40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+          >
+            <path d="m4 12 26 0-7-7m13 23H10l7 7M6 12l6 6m22 10-6-6" />
+          </svg>
+          {p.name}
+        </h1>
+        <slot name="actions" />
+      </header>
+      <slot />
+    </div>
+    <div class="notes">
+      <slot name="notes" />
+    </div>
+  </div>
+</Page>

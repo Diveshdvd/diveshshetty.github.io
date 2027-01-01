@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import Hero from '../components/Hero.astro';
+import Builds from '../components/Builds.astro';
+
+import Entries from '../components/Entries.astro';
+import mumbai from '../assets/mumbai.webp';
+import { published,highlights } from '../lib/site';
+const entries=highlights(await published()).slice(0,2);
+---
+<Page title="Divesh Shetty | Software Developer & Engineer" description="Official portfolio of Divesh Shetty, a software developer in Mumbai, India. Explore Java and Python skills, working web tools and writing on technology and AI.">
+  <Hero/>
+  <Builds/>
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap section">
+      <span class="label">About me</span>
+      <div class="story">
+        <h2 id="about-title">I start with the task <em>behind</em> the bug<span class="dot">.</span></h2>
+        <div>
+          <p>I’m Divesh Shetty, a software developer from Mumbai. I’m interested in the decisions that connect a web interface to an API, a database and the person trying to get something done.</p>
+          <p>I’m also exploring where generative AI helps me test an assumption or spot a missing case.</p>
+          <a class="line" href="/about/">About me</a> <a id="skills" class="line" href="/skills/">Technical skills</a> <a id="profile" class="line" href="/experience/">Experience</a>
+        </div>
+      </div>
+      <figure class="cityscape">
+        <Image src={mumbai} widths={[480,800,1280,1920]} sizes="90vw" quality={68} format="webp" alt="Traffic passing Chhatrapati Shivaji Maharaj Terminus in Mumbai at night"/>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="writing" aria-labelledby="writing-title">
+    <div class="heading"><div><span class="label">Journal</span><h2 id="writing-title">Selected writing<span class="dot">.</span></h2></div><a href="/writing/" class="line">All writing</a></div>
+    <Entries posts={entries}/>
+  </section>
+</Page>
+<script>
+  // Desktop parallax is optional. Keep it off the critical rendering path.
+  const wide=matchMedia('(min-width: 741px) and (prefers-reduced-motion: no-preference)');
+  const start=()=>{
+    if(!wide.matches)return;
+    window.removeEventListener('wheel',start);
+    window.removeEventListener('scroll',start);
+
+    void import('../scripts/motion');
+  };
+
+  window.addEventListener('wheel',start,{passive:true});
+  window.addEventListener('scroll',start,{passive:true});
+</script>
+<style>
+  @media(max-width:740px){
+    .about,#writing{content-visibility:auto;contain-intrinsic-size:auto 46rem}
+  }
+  .about{background:var(--ink);color:var(--paper);--hot:#b52f0a;--accent:#ec461a}
+  :global([data-theme=light]) .about{background:var(--panel);color:var(--ink)}
+  .story{display:grid;grid-template-columns:52% 39%;justify-content:space-between;gap:2rem;margin:2.2rem 0 4.5rem}
+  .story h2{font-size:clamp(2.7rem,4.7vw,4.85rem);line-height:1.05;letter-spacing:-.065em}
+  .story a{margin-right:1.2rem}.story em{font-family:Georgia,serif;font-weight:400}
+  .story p{font-size:clamp(1.08rem,1.37vw,1.37rem);line-height:1.55;letter-spacing:-.02em;margin-bottom:1rem;color:#393638}
+  .cityscape{overflow:hidden;aspect-ratio:3.7;position:relative}
+  .cityscape img{width:100%;height:124%;object-fit:cover;position:absolute;inset:-12% 0}
+  @media(max-width:740px){.story{grid-template-columns:1fr;margin:1.3rem 0 2.5rem}.cityscape{aspect-ratio:1.68}}
+</style>

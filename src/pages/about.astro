@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+---
+<Page title="About Divesh Shetty — Software Development & Systems" description="Learn about Divesh Shetty’s background in software engineering, infrastructure, workflow automation and community technology workshops in Mumbai.">
+  <div class="wrap pagehead">
+    <header>
+      <span class="label">About me</span>
+      <h1>Divesh Shetty<span class="dot">.</span></h1>
+      <p>I’m a software developer from Mumbai, India. I studied computer science for my bachelor’s degree and computer applications for my master’s. I work with Java, Python and SQL.</p>
+      <p>When someone reports a problem, they usually describe the task they couldn’t finish. That’s where I start. I follow what happened through the application, the data and the infrastructure until I can explain why it happened.</p>
+      <p>That habit also shapes how I approach AI-assisted development. A suggestion is useful to me when I can test it, explain it and maintain the code it leaves behind.</p>
+      <a href="/skills/" class="line">Technical skills</a> · <a class="line" href="/experience/">Experience</a> · <a class="line" href="/engineering/">Projects</a>
+    </header>
+    <Image src={portrait} widths={[400,640,800]} sizes="(max-width:740px) 90vw, 39vw" format="webp" priority alt="Divesh Shetty, software developer in Mumbai"/>
+  </div>
+  <section class="wrap section workshop"><span class="label">Outside work</span><h2>Learning by explaining<span class="dot">.</span></h2><p class="intro">I mentor students in community technology workshops. Explaining a programming decision to someone new to it has a way of exposing the part I took for granted.</p><a class="line" href="/writing/">Read my essays</a></section>
+</Page>
+<style>
+  .workshop{border-block:1px solid var(--rule)}.pagehead{display:grid;align-items:center;grid-template-columns:52% 42%;justify-content:space-between}
+  h1{font-size:clamp(3.1rem,6vw,6.5rem)}
+  header p{font-size:clamp(1.1rem,1.4vw,1.35rem)}
+  img{width:100%;border-bottom:4px solid var(--accent)}
+  a{margin-top:1.4rem}
+  @media(max-width:740px){.pagehead{display:flex;flex-direction:column;gap:2rem}}
+</style>
