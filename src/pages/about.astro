@@ -1,28 +1,164 @@
+
 ---
 import Page from '../layouts/Page.astro';
 
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 ---
-<Page title="About Divesh Shetty — Software Development & Systems" description="Learn about Divesh Shetty’s background in software engineering, infrastructure, workflow automation and community technology workshops in Mumbai.">
+
+<Page
+  title="About Divesh Shetty — Software Engineer & Systems Engineering"
+  description="Meet Divesh Shetty, a software engineer from Mumbai focused on application engineering, backend development, systems integration, API-driven platforms and workflow automation."
+>
   <div class="wrap pagehead">
     <header>
-      <span class="label">About me</span>
+      <span class="label">Engineering perspective</span>
+
       <h1>Divesh Shetty<span class="dot">.</span></h1>
-      <p>I’m a software developer from Mumbai, India. I studied computer science for my bachelor’s degree and computer applications for my master’s. I work with Java, Python and SQL.</p>
-      <p>When someone reports a problem, they usually describe the task they couldn’t finish. That’s where I start. I follow what happened through the application, the data and the infrastructure until I can explain why it happened.</p>
-      <p>That habit also shapes how I approach AI-assisted development. A suggestion is useful to me when I can test it, explain it and maintain the code it leaves behind.</p>
-      <a href="/skills/" class="line">Technical skills</a> · <a class="line" href="/experience/">Experience</a> · <a class="line" href="/engineering/">Projects</a>
+
+      <p>
+        I'm a software engineer based in Mumbai, India, focused on application
+        engineering, systems integration and building software that solves
+        complex operational challenges.
+      </p>
+
+      <p>
+        I see software as an interconnected system rather than a collection
+        of individual features. Applications, backend services, APIs,
+        databases and infrastructure must work together to deliver reliable
+        outcomes. I enjoy working across these layers, understanding how
+        they interact and engineering solutions that bring them together.
+      </p>
+
+      <p>
+        My work spans full-stack application development, backend engineering,
+        API integrations, data-driven platforms and workflow automation.
+        I build applications that connect existing systems, streamline
+        complex processes, centralise information and turn operational
+        requirements into dependable software.
+      </p>
+
+      <p>
+        My approach is grounded in understanding the problem, making
+        deliberate technical decisions and taking ownership of the
+        engineering lifecycle — from solution design and implementation
+        to testing, deployment and ongoing improvement. I value maintainable
+        architecture, reliable data flows, security and software that can
+        evolve as requirements change.
+      </p>
+
+      <p>
+        I also incorporate AI-assisted development into my workflow,
+        treating it as an engineering tool rather than a substitute
+        for technical judgement. The solutions I build must be
+        understandable, verifiable and maintainable.
+      </p>
+
+      <p>
+        I hold a bachelor's degree in Computer Science and a master's
+        degree in Computer Applications. My technical toolkit includes
+        Java, Python, SQL, JavaScript, Node.js, REST APIs and modern
+        web technologies.
+      </p>
+
+      <p class="closing">
+        I'm interested in engineering challenges where applications,
+        data and systems come together to create something genuinely useful.
+      </p>
+
+      <nav class="about-links" aria-label="Explore more">
+        <a href="/skills/" class="line">Technical skills</a>
+        <span aria-hidden="true">·</span>
+        <a class="line" href="/experience/">Experience</a>
+        <span aria-hidden="true">·</span>
+        <a class="line" href="/engineering/">Engineering projects</a>
+      </nav>
     </header>
-    <Image src={portrait} widths={[400,640,800]} sizes="(max-width:740px) 90vw, 39vw" format="webp" priority alt="Divesh Shetty, software developer in Mumbai"/>
+
+    <Image
+      src={portrait}
+      widths={[400, 640, 800]}
+      sizes="(max-width:740px) 90vw, 39vw"
+      format="webp"
+      priority
+      alt="Divesh Shetty, software engineer in Mumbai"
+    />
   </div>
-  <section class="wrap section workshop"><span class="label">Outside work</span><h2>Learning by explaining<span class="dot">.</span></h2><p class="intro">I mentor students in community technology workshops. Explaining a programming decision to someone new to it has a way of exposing the part I took for granted.</p><a class="line" href="/writing/">Read my essays</a></section>
+
+  <section class="wrap section workshop">
+    <span class="label">Outside engineering</span>
+
+    <h2>Learning by explaining<span class="dot">.</span></h2>
+
+    <p class="intro">
+      I mentor students in community technology workshops. Explaining
+      a programming decision to someone new to it has a way of exposing
+      the part I took for granted. It also reinforces something I value
+      in engineering: the ability to understand a concept deeply enough
+      to communicate it clearly.
+    </p>
+
+    <a class="line" href="/writing/">Read my essays</a>
+  </section>
 </Page>
+
 <style>
-  .workshop{border-block:1px solid var(--rule)}.pagehead{display:grid;align-items:center;grid-template-columns:52% 42%;justify-content:space-between}
-  h1{font-size:clamp(3.1rem,6vw,6.5rem)}
-  header p{font-size:clamp(1.1rem,1.4vw,1.35rem)}
-  img{width:100%;border-bottom:4px solid var(--accent)}
-  a{margin-top:1.4rem}
-  @media(max-width:740px){.pagehead{display:flex;flex-direction:column;gap:2rem}}
+  .workshop {
+    border-block: 1px solid var(--rule);
+  }
+
+  .pagehead {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 52% 42%;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  h1 {
+    font-size: clamp(3.1rem, 6vw, 6.5rem);
+  }
+
+  header p {
+    font-size: clamp(1.05rem, 1.25vw, 1.25rem);
+    line-height: 1.75;
+    max-width: 65ch;
+  }
+
+  header .closing {
+    font-weight: 500;
+  }
+
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.8rem;
+  }
+
+  .about-links a {
+    margin-top: 0;
+  }
+
+  img {
+    width: 100%;
+    border-bottom: 4px solid var(--accent);
+  }
+
+  @media (max-width: 740px) {
+    .pagehead {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .pagehead img {
+      order: 2;
+    }
+
+    header p {
+      font-size: 1.05rem;
+    }
+  }
 </style>
