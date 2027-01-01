@@ -1,0 +1,178 @@
+---
+import { Image } from "astro:assets";
+import { projects, projectLink } from "../lib/projects";
+import scope from "../assets/worldscope.png";
+import studio from "../assets/api-studio.png";
+import pilot from "../assets/paperpilot.png";
+const { full = false } = Astro.props;
+const Heading = full ? "h2" : "h3";
+---
+
+<section
+  class="wrap section projects"
+  id="engineering"
+  aria-label="Independent software projects"
+>
+  {!full && (
+    <div class="heading">
+      <div>
+        <span class="label">Engineering</span>
+        <h2>
+          Independent builds<span class="dot">.</span>
+        </h2>
+      </div>
+      <a class="line" href="/engineering/">
+        Engineering portfolio
+      </a>
+    </div>
+  )}
+  {projects.map((p, i) => (
+    <article class="build">
+      <div class="info">
+        <span class="mono">
+          0{i + 1} / {p.tag}
+        </span>
+        <Heading>
+          {p.name}
+          <span class="dot">.</span>
+        </Heading>
+        <p>{p.description}</p>
+        {full && <p class="detail">{p.problem}</p>}
+        <small>{p.stack}</small>
+        <div class="actions">
+          <a class="button" href={projectLink(p.slug)}>
+            View case study <span aria-hidden="true">↗</span>
+          </a>
+          <a class="line" href={projectLink(p.slug) + "demo/"}>
+            Open {p.name}
+          </a>
+        </div>
+      </div>
+      <a
+        class="frame"
+        href={projectLink(p.slug)}
+        aria-label={"Explore " + p.name}
+      >
+        <Image
+          src={p.slug==="paperpilot" ? pilot : p.slug==="api-studio" ? studio : scope}
+          widths={[480, 800, 1280]}
+          sizes="(max-width:800px) 88vw, 46vw"
+          alt={p.alt}
+          format="webp"
+          quality={90}
+          loading={full && !i ? "eager" : "lazy"}
+        />
+      </a>
+    </article>
+  ))}
+</section>
+<style>
+  .projects {
+    padding-top: clamp(3rem, 6vw, 6.5rem);
+  }
+  .build {
+    display: grid;
+    grid-template-columns: 40% 54%;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+    padding-block: clamp(2.6rem, 5vw, 5.6rem);
+  }
+  .build:last-child {
+    padding-bottom: 0;
+  }
+  .build:nth-of-type(even) {
+    grid-template-columns: 54% 40%;
+  }
+  .build:nth-of-type(even) .frame {
+    order: -1;
+    --bg: #e9e3d8;
+    --line: #8f786333;
+  }
+  .info .mono {
+    color: var(--hot);
+  }
+  .info :is(h2, h3) {
+    font-size: clamp(3rem, 5.3vw, 5.6rem);
+    letter-spacing: -0.067em;
+    margin-block: 1rem 1.35rem;
+  }
+  .info p {
+    color: var(--copy);
+    font-size: clamp(1.04rem, 1.35vw, 1.32rem);
+    max-width: 42ch;
+    line-height: 1.6;
+  }
+  .info .detail {
+    margin-top: 0.85rem;
+    font-size: 1rem;
+  }
+  .info small {
+    display: block;
+    font: 0.82rem/1.65 var(--mono);
+    color: var(--muted);
+    margin-top: 1.4rem;
+  }
+  .frame {
+    --bg: #fc613c;
+    --line: #6d291e33;
+    isolation: isolate;
+    background:
+      repeating-radial-gradient(
+        circle at 90% 10%,
+        transparent 0 16px,
+        var(--line) 16px 17px
+      ),
+      var(--bg);
+    position: relative;
+    padding: 10% 7%;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    aspect-ratio: 1.29;
+  }
+  .frame img {
+    box-shadow: 0 1rem 2rem #29150955;
+    width: 100%;
+    border-radius: 6px;
+    transition: transform 0.8s var(--ease);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .frame:is(:hover, :focus-visible) img {
+      transform: scale(1.12);
+    }
+    .frame:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 40%,
+        #fff3 50%,
+        transparent 60%
+      );
+      transform: translateX(-130%);
+      pointer-events: none;
+    }
+    .frame:hover:after {
+      transform: translateX(130%);
+      transition: transform 1.1s var(--ease);
+    }
+  }
+  @media (max-width: 800px) {
+    .build,
+    .build:nth-of-type(even) {
+      grid-template-columns: 100%;
+      gap: 2rem;
+    }
+    .build:nth-of-type(even) .frame {
+      order: 0;
+    }
+    .actions {
+      gap: 0.7rem 1.3rem;
+    }
+    .button {
+      padding-inline: 1.15rem;
+    }
+  }
+</style>

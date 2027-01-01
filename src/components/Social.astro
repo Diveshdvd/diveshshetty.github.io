@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { profiles } from '../lib/site';
+---
+<div class="social">
+  {profiles.map(profile => <a href={profile.url} aria-label={profile.label} title={profile.label}><Icon name={profile.icon} size={21}/></a>)}
+</div>
+<style>
+  .social {display:flex;gap:.5rem;margin-left:-.65rem;align-items:center}
+  a {display:grid;place-items:center;width:44px;height:44px;transition:color .2s,transform .3s}
+  a:hover{color:var(--hot);transform:translateY(-2px)}
+</style>

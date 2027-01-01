@@ -1,0 +1,17 @@
+---
+import { minutes, formatDate, type Post } from '../lib/site';
+interface Props { post: Post; full?: boolean }
+const { post, full=false }=Astro.props;
+const { category, date, updated } = post.data;
+---
+<div class="meta mono">
+  <strong>{category}</strong>
+  {date ? <time datetime={date}>{formatDate(date)}</time> : <span>{full ? 'From the archive' : 'Archive'}</span>}
+  {full && updated && <time datetime={updated}>Updated {formatDate(updated)}</time>}
+  <span>{minutes(post)} min read</span>
+</div>
+<style>
+  .meta{display:flex;gap:.35rem .9rem;flex-wrap:wrap;color:var(--muted);font-size:.75rem}
+  strong{color:var(--hot)}
+  span,time{border-left:1px solid var(--rule);padding-left:.9rem}
+</style>

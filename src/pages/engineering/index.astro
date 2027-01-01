@@ -1,0 +1,32 @@
+---
+import Page from "../../layouts/Page.astro";
+import Builds from "../../components/Builds.astro";
+---
+
+<Page
+  title="Engineering Portfolio — Divesh Shetty"
+  description="Try Divesh Shetty’s independent software projects. Explore WorldScope, test requests in API Studio and work with documents in PaperPilot."
+>
+  <header class="wrap pagehead">
+    <span class="label">Software development</span>
+    <h1>
+      Engineering<span class="dot">.</span>
+    </h1>
+    <p>
+      I built three browser tools to explore public data, inspect HTTP
+      responses and work with private documents on your own device.
+    </p>
+    <a class="line" href="/skills/">
+      Explore my technical skills
+    </a>
+  </header>
+  <Builds full />
+</Page>
+<style>
+  .pagehead {
+    padding-bottom: 0;
+  }
+  .line {
+    margin-top: 1rem;
+  }
+</style>

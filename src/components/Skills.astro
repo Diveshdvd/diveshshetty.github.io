@@ -1,0 +1,242 @@
+---
+import {
+  faJava,
+  faPython,
+  faHtml5,
+  faCss3Alt,
+  faJs,
+} from "@fortawesome/free-brands-svg-icons";
+const languages = [
+  [
+    "Java",
+    faJava,
+    "Application development",
+    "I work with Java and JSP to maintain web applications. When a page shows an unexpected value, I trace the request back through the application logic.",
+  ],
+  [
+    "Python",
+    faPython,
+    "Automation",
+    "I use Python for recurring tasks. Before automating a step, I work out what the script should do when a record is missing or a run is interrupted.",
+  ],
+] as const;
+const groups = [
+  {
+    title: "Web development",
+    eyebrow: "Frontend & backend",
+    tags: ["HTML5", "CSS3", "JavaScript", "TypeScript", "JSP"],
+    copy: "WorldScope connects public APIs to an interactive globe and country comparisons. API Studio turns a browser request into a readable response, including the cases where the server returns an error.",
+    url: "/engineering/",
+    link: "See the builds",
+  },
+  {
+    title: "Databases",
+    eyebrow: "Application data",
+    tags: ["SQL"],
+    copy: "I use SQL in application development and maintenance. If a result looks wrong, I check the underlying records and how the query joins them before I change the display.",
+    url: "/engineering/worldscope/",
+    link: "Explore country data",
+  },
+  {
+    title: "Tools & systems",
+    eyebrow: "Working environment",
+    tags: [
+      "Astro",
+      "GSAP",
+      "Fetch API",
+      "GitHub Pages",
+      "Google Admin",
+      "Microsoft 365",
+      "Cisco Meraki",
+    ],
+    copy: "This site generates static HTML with Astro. The interactive tools run in the browser. My work also involves administering platforms and maintaining the systems behind applications.",
+    url: "/experience/",
+    link: "Work background",
+  },
+  {
+    title: "Artificial intelligence",
+    eyebrow: "Currently exploring",
+    tags: [
+      "Generative AI",
+      "Large language models",
+      "Prompt engineering",
+      "AI-assisted development",
+    ],
+    copy: "I’m exploring how a language model can help me find a missing test case or understand unfamiliar code. I check its suggestions against the behaviour of the application.",
+    url: "/writing/technology-change-and-responsibility/",
+    link: "Read my essay on technology",
+  },
+];
+const icons = [faHtml5, faCss3Alt, faJs];
+---
+
+<div class="wrap skills">
+  <section>
+    <h2 class="label">Languages I use</h2>
+    <div class="languages">
+      {languages.map(([name, icon, area, copy]) => (
+        <article>
+          <svg
+            aria-hidden="true"
+            viewBox={"0 0 " + icon.icon[0] + " " + icon.icon[1]}
+            fill="currentColor"
+          >
+            <path d={String(icon.icon[4])} />
+          </svg>
+          <h3>{name}</h3>
+          <span class="mono">{area}</span>
+          <p>{copy}</p>
+        </article>
+      ))}
+    </div>
+    <div class="other">
+      <span class="mono">Additional languages</span>
+      <strong>C</strong>
+      <strong>C#</strong>
+    </div>
+  </section>
+  {groups.map((group, i) => (
+    <section class="skill">
+      <div>
+        <span class="mono">
+          0{i + 1} / {group.eyebrow}
+        </span>
+        <h2>{group.title}</h2>
+        {i === 0 && (
+          <div class="logos">
+            {icons.map((icon) => (
+              <svg
+                aria-hidden="true"
+                viewBox={"0 0 " + icon.icon[0] + " " + icon.icon[1]}
+                fill="currentColor"
+              >
+                <path d={String(icon.icon[4])} />
+              </svg>
+            ))}
+          </div>
+        )}
+      </div>
+      <div>
+        <ul>
+          {group.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+        <p>{group.copy}</p>
+        <a class="line" href={group.url}>
+          {group.link}
+        </a>
+      </div>
+    </section>
+  ))}
+</div>
+<style>
+  .skills {
+    padding-bottom: 4rem;
+  }
+  .label {
+    font-weight: 400;
+  }
+  .languages,
+  .skill {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7%;
+    padding: 3.4rem 0;
+  }
+  .languages {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  article svg {
+    float: right;
+    height: clamp(4rem, 7vw, 7rem);
+    max-width: 24%;
+    color: var(--hot);
+    transition: transform 0.6s var(--ease);
+  }
+  article:hover svg {
+    transform: rotate(-9deg) scale(1.08);
+  }
+  h3 {
+    font-size: clamp(3.5rem, 6.2vw, 6.8rem);
+    letter-spacing: -0.06em;
+    margin-bottom: 1rem;
+  }
+  .mono {
+    color: var(--hot);
+  }
+  p {
+    font-size: clamp(1.07rem, 1.37vw, 1.34rem);
+    color: var(--copy);
+    line-height: 1.6;
+    margin-top: 1.15rem;
+  }
+  .other,
+  .logos,
+  ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.65rem;
+  }
+  .other {
+    font-size: 2.1rem;
+    letter-spacing: -0.04em;
+    padding: 1.3rem 0 2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .skill {
+    border-top: 1px solid var(--rule);
+    grid-template-columns: 40% 53%;
+    transition: border-color 0.6s;
+  }
+  .skill:hover {
+    border-color: var(--accent);
+  }
+  .logos {
+    margin-top: 1.75rem;
+    gap: 1rem;
+  }
+  .logos svg {
+    height: 2.45rem;
+    transition: color 0.3s;
+  }
+  .logos svg:hover {
+    color: var(--accent);
+  }
+  .skill h2 {
+    font-size: clamp(2.35rem, 3.8vw, 3.8rem);
+    margin-top: 1rem;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    font-size: clamp(1.28rem, 1.7vw, 1.75rem);
+    letter-spacing: -0.035em;
+    list-style: none;
+    gap: 0.4rem 0;
+  }
+  li:not(:last-child):after {
+    content: "·";
+    margin: 0 0.6rem;
+    color: var(--hot);
+  }
+  .line {
+    margin-top: 1rem;
+  }
+  @media (max-width: 740px) {
+    .languages,
+    .skill {
+      grid-template-columns: 100%;
+      gap: 2rem;
+      padding: 2.4rem 0;
+    }
+    .other {
+      gap: 1rem;
+    }
+    .other .mono {
+      width: 100%;
+    }
+  }
+</style>

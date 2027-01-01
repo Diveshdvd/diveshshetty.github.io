@@ -1,0 +1,21 @@
+---
+import Page from '../../../layouts/Page.astro';
+import '../../../../paperpilot/style.css';
+---
+<Page title="PaperPilot — Local PDF and image tools | Divesh Shetty" description="Edit, combine and compress PDFs, recognise text and convert images in a private browser workspace. No sign-in or file uploads.">
+  <div id="pilot" spellcheck="false">
+    <aside id="rail">
+      <a class="logo" href="./"><img src="/engineering/paperpilot/demo/plane.svg" width="36" height="36" alt="Paper plane"/>PaperPilot</a>
+      <div role="navigation" id="nav" aria-label="Tool categories"></div>
+      <div id="privacy"></div>
+      <a class="about" href="../">← &nbsp; Project overview</a>
+    </aside>
+    <div id="body">
+      <div class="appbar" id="bar"></div>
+      <div id="screen"><h1>Every document. Every tool. One workspace.</h1><noscript>Enable JavaScript to use PaperPilot.</noscript></div>
+    </div>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status" hidden></div>
+  </div>
+  <script is:inline type="module" src="/engineering/paperpilot/demo/app.js"></script>
+</Page>

@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+---
+<span class="city mono"><Icon name="globe" size={18}/> Mumbai, IN <span data-time></span></span>
+<script>
+  const clock = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit',hourCycle:'h23'});
+  function tick() {
+    for (const time of document.querySelectorAll('[data-time]')) time.textContent = clock.format(new Date()) + ' IST';
+  }
+  tick();
+  setInterval(tick, 15000);
+</script>
+<style>
+  .city{display:inline-flex;align-items:center;gap:.7rem;white-space:nowrap}
+  [data-time]:not(:empty){border-inline-start:1px solid #999;padding-left:.8rem}
+</style>

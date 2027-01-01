@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+interface Props { text: string; label: string }
+const { text,label }=Astro.props;
+---
+<button hidden class="line" type="button" data-copy={text}><Icon name="copy" size={17}/><span aria-live="polite">{label}</span></button>
+<textarea readonly hidden aria-label={label}>{text}</textarea>
+<script>
+  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const label=button.querySelector('span')!;
+    const original=label.textContent;
+    const manual=button.nextElementSibling as HTMLTextAreaElement;
+    let timer:number;
+    button.hidden=false;
+    button.addEventListener('click',async()=>{
+      try{
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        label.textContent='Copied';
+        clearTimeout(timer);
+        timer=window.setTimeout(()=>label.textContent=original,2200);
+      }catch{
+        manual.hidden=false;
+        manual.focus();
+        manual.select();
+        label.textContent='Copy the selected text';
+      }
+    });
+  }
+</script>
+<style>
+  button{gap:.5rem}
+  textarea{width:100%;padding:.6rem;border:1px solid var(--muted);background:var(--paper);color:var(--ink)}
+</style>

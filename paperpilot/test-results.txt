@@ -1,0 +1,112 @@
+Chromium offline production tests
+Browser 158.0.8127.0
+Tools 45
+Testing offline after 251 static requests
+PASS merge one.pdf,multi.pdf  1 1500
+PASS split multi.pdf  3 861
+PASS split multi.pdf Page ranges 2 1082
+PASS split multi.pdf Split after pages 2 861
+PASS extract multi.pdf  1 858
+PASS delete multi.pdf  1 1077
+PASS duplicate multi.pdf  1 1310
+PASS rotate multi.pdf  1 1361
+PASS crop multi.pdf  1 1379
+PASS reorder multi.pdf  1 1299
+PASS blank multi.pdf  1 1367
+PASS resize multi.pdf  1 3189
+PASS background multi.pdf  1 3216
+PASS forms form.pdf  1 2961
+PASS flatten form.pdf  1 2717
+PASS edit one.pdf  1 15371
+PASS sign one.pdf  1 16256
+PASS redact one.pdf  1 10828
+PASS mark one.pdf  1 25033
+PASS number one.pdf  1 8853
+PASS metadata one.pdf  1 713
+PASS protect one.pdf  1 1718
+PASS expected rejection unlock
+PASS unlock protected.pdf  1 1103
+PASS compare one.pdf,multi.pdf  4 45273
+PASS compress image.pdf  1 72710
+PASS compress image.pdf Rasterise pages 1 19938
+PASS repair damaged.pdf  1 856
+PASS expected rejection repair
+PASS word table.pdf  1 9621
+PASS excel table.pdf  1 7266
+PASS excel table.pdf CSV 2 67
+PASS slides table.pdf  1 120926
+PASS slides table.pdf Editable text + page image 1 113590
+PASS docin output.docx  1 10418
+PASS sheetin output.xlsx  1 11801
+PASS webin test.html  1 8321
+PASS create note.txt  1 8046
+PASS html one.pdf  1 138
+PASS text one.pdf  1 10
+PASS render multi.pdf PNG 2 46836
+PASS render one.pdf  1 14723
+PASS embedded image.pdf  1 99974
+PASS quality photo.png  1 40340
+PASS scale photo.png  1 30551
+PASS trim photo.png  1 62399
+PASS turn photo.png  1 75242
+PASS imageinfo photo.png  1 265
+PASS id photo.png  1 37490
+PASS convert photo.jpg,photo.png WebP 2 17850
+PASS convert photo.jpg PNG 1 99974
+PASS convert photo.png JPG 1 40340
+PASS photos photo.png,photo.jpg  1 121624
+PASS sheet photo.png,photo.jpg  1 121443
+PASS rotate bad.pdf,one.pdf  1 924
+Heap before 26000000
+Heap after 26000000
+PASS merge one.pdf,large.pdf  1 113292
+PASS ocr scan.pdf  2 156
+PASS ocr photo.jpg,photo.png  4 77
+PASS ocr scan.pdf  2 156
+PASS ocr scan.pdf  2 156
+Passed 58 Failed 0 Network requests after offline 0 External 0
+
+Touch interaction checks
+Engineering mobile [ 390, 390 ]
+Case study mobile [ 390, 390 ]
+Workspace mobile [ 390, 390 ]
+Editor mobile [ 390, 390 ]
+Output mobile [ 390, 390 ]
+Retry mobile [ 390, 390 ]
+PASS mobile editor, preview, pause, cancel, retry, download manager, clear, network
+
+Independent checks
+Checked page text, page order, blank page, split, recovery and 501-page merge
+Checked form fields, flattened annotation references, metadata and AES-256 round trip
+Checked image-only redaction, overlay layers and searchable OCR page size and text
+Checked Office imports, inert HTML, editable PowerPoint text and JPEG compression
+
+Selection and table tests
+✔ Ordered page selection retains the first occurrence (4.958855ms)
+✔ Splitting at boundaries yields no empty file (1.109578ms)
+✔ Table detection separates regions and ignores non-table lines (3.099013ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 747.898972
+
+Portfolio tests
+✔ Domain, discovery and publication (2.969729ms)
+✔ Local URLs, assets, anchors, images and identifiers (16.929794ms)
+✔ Metadata and structured data (2.282684ms)
+✔ Profile destinations and local runtime assets (1.559169ms)
+✔ Portfolio content, navigation and high-priority portrait (1.122601ms)
+✔ Keyboard escape route, motion options and local stylesheet assets (2.182566ms)
+✔ Complete crawl, heading order and stable identity (3.697431ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 377.237905

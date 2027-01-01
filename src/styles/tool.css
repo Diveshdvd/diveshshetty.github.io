@@ -1,0 +1,219 @@
+.tool {
+  width: min(94%, 85rem);
+  margin: 1.8rem auto 5rem;
+  --edge: #393939;
+  --mint: #97dbc0;
+  --surface: #1b1b1d;
+  --dim: #bab9b7;
+  color-scheme: dark;
+}
+.tool-top,
+.appbar,
+.row,
+.tool .group,
+.tool h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.tool-top,
+.appbar,
+.row {
+  justify-content: space-between;
+}
+.tool-top {
+  margin-bottom: 1rem;
+  color: var(--copy);
+}
+.tool .mono {
+  font-size: 0.74rem;
+}
+#workspace {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow: 0 2rem 4rem #0004;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.appbar {
+  padding: 1.45rem 1.7rem;
+  background: #212123;
+  border-bottom: 1px solid var(--edge);
+}
+.tool h1 {
+  font-size: 1.9rem;
+  letter-spacing: -0.05em;
+}
+.tool h1 svg,
+.tool .orange {
+  color: var(--accent);
+}
+.tool h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.035em;
+  font-weight: 560;
+}
+.tool :is(button, input, textarea, select) {
+  background: var(--well, #111113);
+  color: var(--ink);
+  border: 1px solid #525254;
+  border-radius: 6px;
+  font:
+    0.87rem/1.5 Inter,
+    Arial,
+    sans-serif;
+  padding: 0.6rem 0.76rem;
+  min-height: 42px;
+  max-width: 100%;
+  min-width: 0;
+}
+.tool :is(button, select) {
+  cursor: pointer;
+}
+.tool :is(button, select):hover {
+  border-color: var(--accent);
+}
+.tool button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.tool button.primary {
+  background: var(--accent);
+  color: #141414;
+  border-color: transparent;
+  font-weight: 620;
+  padding-inline: 1.15rem;
+}
+.tool button.primary:hover {
+  background: var(--ink);
+}
+.tool :is(textarea, pre, .code) {
+  font: 0.835rem/1.65 var(--mono);
+  letter-spacing: 0;
+}
+.tool textarea {
+  width: 100%;
+  resize: vertical;
+  display: block;
+}
+.tool label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--dim);
+}
+.tool .pane {
+  padding: 1.5rem;
+  min-width: 0;
+}
+.tool .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+}
+.tool .side {
+  background: #18181a;
+  border-left: 1px solid var(--edge);
+}
+.tool .dim,
+.tool .notes {
+  color: var(--dim);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.tool .notes {
+  max-width: 85ch;
+  margin: 1.6rem auto 0;
+}
+.tool .message {
+  color: var(--mint);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.tool .bad,
+.tool .message.bad {
+  color: #ff9779;
+}
+.tool .spaced {
+  margin-top: 1.25rem;
+}
+.tool .grow {
+  flex: 1;
+}
+.tool [aria-pressed="true"] {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.tool pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 30rem;
+  overflow: auto;
+  margin: 0;
+  tab-size: 2;
+}
+@media (max-width: 950px) {
+  .tool .split {
+    grid-template-columns: 100%;
+  }
+  .tool .side {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+}
+@media (max-width: 650px) {
+  .tool .pane,
+  .appbar {
+    padding: 1rem;
+  }
+  .tool-top .mono {
+    display: none;
+  }
+  .tool .group {
+    gap: 0.5rem;
+  }
+  .tool .grow {
+    flex-basis: 100%;
+  }
+  .tool :is(input, textarea, select) {
+    font-size: 1rem;
+  }
+  .tool h1 {
+    font-size: 1.6rem;
+  }
+  .tool button {
+    font-size: 0.8rem;
+    padding-inline: 0.58rem;
+  }
+  .tool button.primary {
+    padding-inline: 0.8rem;
+  }
+}
+[data-theme="light"] .tool {
+  color-scheme: light;
+  --edge: #d3d0ca;
+  --mint: #00694d;
+  --surface: #fff;
+  --well: #faf9f7;
+  --dim: #535156;
+  --output: #282627;
+  --code-hot: var(--hot);
+}
+[data-theme="light"] .tool :is(.appbar, .side) {
+  background: var(--panel);
+}
+[data-theme="light"] .tool :is(button:not(.primary), input, textarea, select) {
+  border-color: #96928f;
+}
+[data-theme="light"] .tool :is(button, select):hover {
+  border-color: var(--hot);
+}
+[data-theme="light"] .tool :is(.bad, .orange) {
+  color: var(--hot);
+}
+[data-theme="light"] .tool button.primary:hover {
+  color: var(--paper);
+}
+[data-theme="light"] .tool #workspace {
+  box-shadow: 0 2rem 4rem #33190912;
+}

@@ -1,0 +1,44 @@
+---
+import { profiles } from '../lib/site';
+---
+<section id="profile" class="profile" aria-labelledby="profile-title">
+  <div class="wrap section bio">
+    <header>
+      <span class="label">Background</span>
+      <h2 id="profile-title">Work &amp; study<span class="dot">.</span></h2>
+      <a href={profiles[0].url} class="line">View LinkedIn profile</a>
+    </header>
+    <div class="record">
+      <div>
+        <h3 class="mono">Current role</h3>
+        <p>IT Support and Systems Solutions Developer</p>
+        <strong>American School of Bombay</strong>
+        <p class="detail">I build internal tools, maintain applications with Java, JSP, Python and SQL, and automate repetitive workflows. I also support infrastructure and administer platforms including Google Admin, Microsoft 365 and Cisco Meraki.</p>
+      </div>
+      <div>
+        <h3 class="mono">Education</h3>
+        <p>Master’s degree in Computer Applications</p>
+        <p>Bachelor’s degree in Computer Science</p>
+      </div>
+      <div>
+        <h3 class="mono">Community</h3>
+        <p>Technology workshops</p>
+        <p class="detail">I mentor students through community workshops. Explaining a technical decision to someone new to programming often makes me reconsider how I made it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .profile{background:var(--panel)}
+  .bio{display:grid;grid-template-columns:45% 1fr;align-items:start}
+  header{position:sticky;top:calc(var(--bar) + 3rem)}
+  header a{margin-top:1.4rem}
+  .record{border-left:1px solid #464548;padding-left:1.5rem}.record>div:before{content:"";position:absolute;top:-6px;left:calc(-1.5rem - 6px);width:12px;height:12px;border-radius:50%;background:var(--accent)}.record>div{position:relative;border-top:1px solid #464548;padding:2.2rem 0 2.8rem}
+  .record>div:last-child{padding-bottom:0}
+  h3{color:var(--hot);margin-bottom:1.25rem}
+  p{font-size:clamp(1.45rem,2.2vw,2.15rem);line-height:1.2;letter-spacing:-.04em;text-wrap:pretty;font-weight:510}
+  p+p{margin-top:1.2rem}
+  strong,.detail{margin-top:1rem;font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.6;letter-spacing:-.016em;display:block;font-weight:400}
+  .detail{color:var(--copy)}
+  @media(max-width:740px){.bio{display:block}header{position:static;margin-bottom:2.5rem}.record>div{padding:2rem 0}}
+</style>

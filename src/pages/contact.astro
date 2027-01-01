@@ -1,0 +1,39 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import Copy from '../components/Copy.astro';
+import Time from '../components/Time.astro';
+import { email,profiles } from '../lib/site';
+---
+<Page title="Contact — Divesh Shetty" description="Get in touch with Divesh Shetty in Mumbai about software development opportunities, systems or automation. Email, LinkedIn, Instagram and X.">
+  <div class="wrap">
+    <header class="pagehead">
+      <span class="label">Contact</span>
+      <h1>Let’s talk<span class="dot">.</span></h1>
+      <p>I’m interested in Senior Software Developer and Software Engineer roles. If you’re hiring, I’d love to hear about your team and the systems you’re building.</p>
+    </header>
+    <section aria-label="Email">
+      <Time/>
+      <a class="email" href={'mailto:'+email}>{email.split('@')[0]}@<wbr/>{email.split('@')[1]}</a>
+      <div class="actions">
+        <a class="button" href={'mailto:'+email}><Icon name="mail"/>Write an email</a>
+        <a class="button outline" href={profiles[0].url}><Icon name="linkedin"/>LinkedIn</a><Copy text={email} label="Copy email"/>
+      </div>
+    </section>
+    <section class="profiles">
+      <h2>Elsewhere<span>.</span></h2>
+      <div>
+        {profiles.map(p=><a href={p.url}><Icon name={p.icon} size={24}/>{p.label}<span>{p.handle}</span></a>)}
+      </div>
+    </section>
+  </div>
+</Page>
+<style>
+  section{border-top:1px solid var(--rule);padding:clamp(2.5rem,5vw,5rem) 0}
+  .email{display:block;width:fit-content;font-size:clamp(2rem,6.65vw,6rem);letter-spacing:-.07em;line-height:1.1;font-weight:540;margin-top:1.6rem;overflow-wrap:anywhere}
+  .email:hover,.profiles a:hover{color:var(--hot)}
+  .profiles{display:grid;grid-template-columns:42% 1fr;gap:1rem}
+  .profiles a{display:flex;align-items:center;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--rule);font-weight:550;font-size:1.25rem}
+  .profiles a span{margin-left:auto;font-size:1rem;font-weight:400;color:var(--muted)}
+  @media(max-width:720px){.profiles{grid-template-columns:1fr}.profiles a{font-size:1rem;gap:.7rem}.profiles a span{font-size:.9rem}.email{font-size:9vw}}
+</style>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+!.env.example
+public/engineering/paperpilot/demo/
+tests/results/
+tests/diagnostics/

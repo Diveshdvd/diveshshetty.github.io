@@ -1,0 +1,89 @@
+---
+import Portrait from './Portrait.astro';
+import Social from './Social.astro';
+import Time from './Time.astro';
+import Icon from './Icon.astro';
+---
+<section class="hero" aria-labelledby="identity">
+  <div class="wrap stage">
+    <div class="title">
+      <p class="label">Software Developer</p>
+      <h1 id="identity" aria-label="Divesh Shetty">
+        <span class="mask"><span>{Array.from('Divesh',(glyph,i)=><span class="letter" style={`--index:${i}`}>{glyph}</span>)}</span></span>{' '}
+        <span class="mask"><span>{Array.from('Shetty.',(glyph,i)=><span class:list={['letter',{dot:i===6}]} style={`--index:${i+3}`}>{glyph}</span>)}</span></span>
+      </h1>
+    </div>
+    <div class="picture"><Portrait/></div>
+    <div class="lead">
+      <p>I build web applications and automate workflows with Java, Python and SQL in Mumbai, India.</p>
+      <div class="actions">
+        <a class="button" href="/engineering/"><Icon name="layers" size={19}/>View projects</a>
+        <a class="button outline" href="/contact/"><Icon name="mail" size={19}/>Get in touch</a>
+      </div>
+    </div>
+    <div class="baseline">
+      <Social/>
+      <a class="scroll mono" href="#engineering"><i aria-hidden="true"></i>Scroll to explore</a>
+      <Time/>
+    </div>
+  </div>
+</section>
+<style>
+  .hero{position:relative;overflow:clip}
+  .hero:before{content:'';position:absolute;inset:0;background:radial-gradient(var(--grain) .8px,transparent .9px) 0 0/17px 17px;mask-image:radial-gradient(ellipse 40% 55% at 80% 52%,black,transparent)}
+  .stage{display:grid;position:relative;grid-template-columns:49% 51%;grid-template-rows:1.4fr 1fr auto;min-height:min(66rem,calc(100svh - var(--bar)));padding-top:clamp(1rem,3vh,3.5rem)}
+  .title,.lead{grid-column:1;z-index:1}
+  .title{align-self:end;padding:1.2rem 0 0}
+  .title .label{color:var(--ink);font-size:clamp(.8rem,1.05vw,1.04rem);letter-spacing:.145em;gap:1rem}
+  .title .label:before{width:2.65rem;background:var(--accent);height:2px}
+  h1{font-size:clamp(5rem,min(10.9vw,17svh),11rem);line-height:.9;letter-spacing:-.062em;font-weight:670;margin:clamp(1.85rem,4.8vh,3rem) 0 0 -.052em}
+  .mask{display:block;overflow:clip;margin:-.2em 0;padding:.1em .1em .1em 0}
+  .mask:last-child{padding-bottom:.22em;margin-bottom:-.22em}
+  .mask>span{display:inline-block;padding-right:.1em}
+  .picture{grid-column:2;grid-row:1/3;align-self:center;width:min(115%,max(82svh,41vw));justify-self:center;position:relative;left:2%;margin:-1.6rem 0 -1.1rem}
+  .lead{align-self:start;padding:clamp(1.7rem,3.9vh,3rem) 0 2.5rem}
+  .lead p{font-size:clamp(1.06rem,1.46vw,1.36rem);color:var(--copy);max-width:25em;line-height:1.55;letter-spacing:-.02em;text-wrap:pretty}
+  .baseline{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;position:relative;min-height:clamp(4.6rem,10svh,6.8rem);color:var(--copy);border-top:1px solid var(--rule)}
+  .scroll{display:flex;gap:.8rem;align-items:center;position:absolute;left:50%;transform:translateX(-50%);min-height:44px;font-size:.75rem;letter-spacing:.12em}
+  .scroll i{width:17px;height:26px;border:1.4px solid var(--muted);border-radius:10px;display:grid;justify-items:center;padding-top:4px}
+  .scroll i:after{content:'';width:3px;height:6px;background:var(--accent);border-radius:5px}
+  .scroll:hover{color:var(--ink)}
+  @media(prefers-reduced-motion:no-preference){
+    .letter{display:inline-block;transition:translate .46s var(--ease),color .48s var(--ease);}
+
+    @media(hover:hover) and (pointer:fine){
+      .letter:hover{translate:0 -.065em;color:var(--accent)}
+      .letter:has(+.letter:hover),.letter:hover+.letter{translate:0 -.025em}
+    }
+    .mask>span{animation:typeset .62s var(--ease) backwards}
+    .mask+.mask>span{animation-delay:.09s}
+    .lead{animation:rise .62s var(--ease) backwards}
+
+    .scroll i:after{animation:wheel 1.5s .4s 1 ease-in-out}
+    @keyframes typeset{from{transform:translateY(4%) skewY(1deg)}to{transform:none}}
+    @keyframes wheel{0%,100%{transform:translateY(0)}70%{transform:translateY(9px);opacity:.3}}
+  }
+  @media(min-width:741px) and (max-aspect-ratio:1/1){
+    .stage{min-height:0;padding-top:6vw}.picture{width:122%}.lead{padding-bottom:7vw}
+  }
+  @media(max-width:980px){
+    .actions{gap:.6rem}.actions .button{font-size:.9rem;padding:0 1rem;min-height:48px}
+  }
+  @media(max-width:740px){
+    .stage{display:flex;flex-direction:column;align-items:center;padding:clamp(1rem,3svh,2.3rem) 0 0;text-align:center;min-height:0}
+    .title{padding:0;align-self:stretch}.title .label{font-size:.76rem;justify-content:center;gap:.7rem}
+    .title .label:before,.title .label:after{content:'';background:var(--accent);height:1px;width:1.6rem}
+    h1{font-size:min(13.05vw,5.7rem);margin:1rem 0 0;white-space:nowrap;line-height:1.06}
+    .mask,.mask:last-child{display:inline-block;padding:0 .08em .25em 0;margin:0 -.08em -.25em 0}
+    .mask>span{padding:0}
+    .picture{width:min(108%,max(48svh,17rem),29rem);margin:.5rem 0 -.6rem;left:0}
+    .mask{overflow:visible}
+    .letter,.mask>span,.title p,.lead,.actions,.baseline{animation:none}
+    .lead{align-self:center;padding:1rem 0 1.65rem}.lead p{font-size:1rem;max-width:27rem}
+    .actions{margin-top:1.35rem;justify-content:center}
+    .baseline{width:100%;min-height:4.25rem}.scroll{display:none}
+    .baseline :global(.city){font-size:.75rem;gap:.5rem}.baseline :global(.social){gap:0}
+    .baseline :global(.city svg){display:none}
+  }
+  @media(max-width:380px){.actions .button{padding:0 .84rem}.actions .button :global(svg){display:none}.baseline :global(.city){letter-spacing:0}.baseline :global(.social a){width:39px}}
+</style>
